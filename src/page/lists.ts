@@ -9,12 +9,16 @@
  * - a page whose request carried a cursor (`max_id`, `after`, …) goes below;
  * - a page that holds the list's first row is a newer first page and goes on top;
  * - any other page, overlapping further down or not at all, goes below, merged in place.
+ *
+ * A chat is read only from its DOM, where Instagram keeps a moving window of messages, and often
+ * its newest few beside an earlier group it shows. A read is not one unbroken run, so it joins
+ * `span`: each new row goes next to the rows the read shows it beside, and no row is dropped.
  */
 
 import type { CommentView } from "../model.ts";
 
 export type Row = { key: string; value: unknown };
-export type Way = "top" | "append" | "replace";
+export type Way = "top" | "append" | "replace" | "span";
 
 export interface ListState {
   rows: Row[];
@@ -36,11 +40,28 @@ export function wayOf(have: readonly Row[], fresh: readonly Row[], cursor = fals
 
 /**
  * `have` with `fresh` joined `way`: `replace` takes `fresh` alone; `append` replaces rows it has in
- * place and adds the others below; `top` puts `fresh` first and keeps the rest below it.
+ * place and adds the others below; `top` puts `fresh` first and keeps the rest below it; `span`
+ * replaces rows it has in place and puts each new one before the next row both hold, or after the
+ * last one. A row `fresh` lacks may only be unmounted on the site, so `span` keeps it. Without a
+ * shared key the two runs cannot be ordered, so `span` takes `fresh` alone.
  */
 export function joined(have: readonly Row[], fresh: readonly Row[], way: Way): Row[] {
   const byKey = new Map(fresh.map(row => [row.key, row]));
   if (way === "replace") return [...byKey.values()];
+  if (way === "span") {
+    const known = new Set(have.map(row => row.key));
+    const before = new Map<string, Row[]>();
+    let waiting: Row[] = [];
+    let anchor: string | null = null;
+    for (const row of byKey.values()) {
+      if (!known.has(row.key)) { waiting.push(row); continue; }
+      if (waiting.length) before.set(row.key, waiting);
+      waiting = [];
+      anchor = row.key;
+    }
+    if (anchor === null) return [...byKey.values()];
+    return have.flatMap(row => [...before.get(row.key) ?? [], byKey.get(row.key) ?? row, ...row.key === anchor ? waiting : []]);
+  }
   if (way === "append") {
     const rows = have.map(row => byKey.get(row.key) ?? row);
     const kept = new Set(rows.map(row => row.key));
