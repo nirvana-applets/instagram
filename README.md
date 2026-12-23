@@ -1,6 +1,6 @@
 # Instagram
 
-A Hacklet applet over https://www\.instagram\.com: native-feeling screens for the feed, stories tray, posts, comments, profiles, follow lists, Explore, search, notifications and messages, over the person's own instagram.com session. Reels, the story viewer, sign-in, creating posts and settings show instagram.com itself. The current state, routes and verification are in [.specs/current.md](.specs/current.md); choices are in [.specs/decisions.md](.specs/decisions.md).
+An applet over https://www\.instagram\.com: native-feeling screens for the feed, stories tray, posts, comments, profiles, follow lists, Explore, search, notifications and messages, over the person's own instagram.com session. Reels, the story viewer, sign-in, creating posts and settings show instagram.com itself. The current state, routes and verification are in [.specs/current.md](.specs/current.md); choices are in [.specs/decisions.md](.specs/decisions.md).
 
 ## Setup
 
@@ -13,9 +13,9 @@ npm run build
 npx hacklet applet dev install . --device <serial>
 ```
 
-The build uses the compiler installed with Hacklet. It writes foreground modules to the ignored `instagram-web` directory and packages the applet in `dist`.
+The build uses the compiler in the installed `hacklet` package. It writes foreground modules to the ignored `instagram-web` directory and packages the applet in `dist`.
 
-Hacklet setup is described in [hacklet/factory/applets/guides/getting-started.md](hacklet/factory/applets/guides/getting-started.md).
+This applet has not been ported to the Moksha SDK yet. Its build uses the retired `hacklet` package from npm. New work follows [MStack](mstack/START.md).
 
 ## Known limits
 

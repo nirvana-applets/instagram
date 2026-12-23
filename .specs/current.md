@@ -14,7 +14,7 @@ Name Instagram, id `instagram`, origin https://www\.instagram\.com. Created 2026
 | Page control API (`adapterApi`) | 1 |
 | Applet version | 0.5.0 |
 | SDK and tools | `hacklet` 0.0.3 |
-| Kit | 0.0.3 (see `hacklet/kit.json`) |
+| Guidance | [MStack](../mstack/START.md). The old SDK guides are in `node_modules/hacklet/kit` |
 
 ## Product scope
 
@@ -564,7 +564,7 @@ Your story comes first. Video progression follows media events. A retry tile rep
 This build has no device evidence yet. Each unchecked item fails the acceptance gate until a phone check supplies evidence. These entries do not imply an observed runtime failure.
 
 - [ ] Cold start signed in and signed out: no website flash and no skeleton flash; kept rows show at once. Both launch states need a phone trace.
-- [ ] Every speed measure in [performance](../hacklet/factory/applets/guides/performance.md#budgets) meets its budget. Only bundle sizes are available for this build.
+- [ ] Every speed measure in the performance guide (`node_modules/hacklet/kit/factory/applets/guides/performance.md`) meets its budget. Only bundle sizes are available for this build.
 - [ ] Every core journey's landing URLs are routed, or recorded as website pages on purpose. The request route and website returns need live navigation.
 - [ ] Every routed screen has its own destination-shaped, shimmering skeleton, an error with Retry and View website, a confirmed empty state, a stale state and a refresh-failed message. Check each feed with no connection and on refresh.
 - [ ] No screen shows "No results", "0" or a fallback text before its feed is `ready`. Inspect empty and delayed answers.
@@ -575,7 +575,7 @@ This build has no device evidence yet. Each unchecked item fails the acceptance 
 - [ ] A whole list row opens its item; its inner controls do not. Check nested buttons during a fling.
 - [ ] Busy controls stay busy at least 800 ms; every action ends in a visible outcome; removals offer Undo; `unknown` is never shown as success. Check late confirmations and interrupted writes.
 - [ ] Back closes overlays first, restores the previous screen at once with its scroll position, and the system gesture works. Check system Back during entry and after a website return.
-- [ ] Screen changes push, pop, fade through, rise and grow as [motion](../hacklet/factory/applets/guides/native-feel.md#motion) describes; no leaving screen stays after rapid Back. Check rapid Back and dismissal during motion.
+- [ ] Screen changes push, pop, fade through, rise and grow as the motion guide (`node_modules/hacklet/kit/factory/applets/guides/native-feel.md`) describes; no leaving screen stays after rapid Back. Check rapid Back and dismissal during motion.
 - [ ] Where enabled, pull to refresh follows, arms, spins from its pulled angle and clears when the page is ready; a labeled Refresh control exists where the product has refresh. Check arming and release on a live feed.
 - [ ] Sheets keep Close, Cancel and the confirming action reachable with the keyboard open. Check the keyboard on comments, Create and Direct.
 - [ ] Controls that show the website carry the cue; the website appears nowhere else in the journeys. Check cues and returns for each website action.
